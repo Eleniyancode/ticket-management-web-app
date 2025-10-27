@@ -5,219 +5,73 @@
     "email": "abdulrahamanr657@gmail.com",
     "password": "Ridwan657@",
     "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCBqgQRHChFfBvDa5h1Se6SZfsCiSAhxmNg43btvH1PuRkMuhXmTLi0WiQkgFo_S1JtBJbJIjrvi1v3wELf-fTdHiV8jGkOT7Q_7nWQBpGXb5aDuPKZ5jn9C3of24PBwavQzZPeVdmznYmREjpmspeqk0TXz5LgZsVsSDtBxiOYgQLTaVfdf1deBeWO2tL94crvMfYAFHJyL_UBOxkhJiTH-VFx4d0rPNwaBpf8pJYI_gDMP1htFqW00n_kfowQyZLnJooNrCLVxno",
-    "tickets": {
-      "open": [
-        {
-          "id": 1,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "id": 2,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "closed": [
-        {
-          "id": 3,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "id": 4,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "inProgress": [
-        {
-          "id": 5,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ]
-    }
+    "tickets": [
+      {
+        "id": 1,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 2,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "closed",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 3,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 4,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "inprogress",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 5,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      }
+    ]
   },
+
   {
     "id": 2,
     "fullName": "abdulrahaman rofeeq",
     "email": "rofeeq657@gmail.com",
     "password": "Rofeeq657@",
     "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCBqgQRHChFfBvDa5h1Se6SZfsCiSAhxmNg43btvH1PuRkMuhXmTLi0WiQkgFo_S1JtBJbJIjrvi1v3wELf-fTdHiV8jGkOT7Q_7nWQBpGXb5aDuPKZ5jn9C3of24PBwavQzZPeVdmznYmREjpmspeqk0TXz5LgZsVsSDtBxiOYgQLTaVfdf1deBeWO2tL94crvMfYAFHJyL_UBOxkhJiTH-VFx4d0rPNwaBpf8pJYI_gDMP1htFqW00n_kfowQyZLnJooNrCLVxno",
-    "tickets": {
-      "open": [
-        {
-          "id": 1,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "closed": [
-        {
-          "id": 2,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "inProgress": [
-        {
-          "id": 3,
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ]
-    }
-  },
-  {
-    "id": 3,
-    "fullName": "abdulrahaman rofeeat",
-    "email": "rofeeat657@gmail.com",
-    "password": "Rofeeat657@",
-    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCBqgQRHChFfBvDa5h1Se6SZfsCiSAhxmNg43btvH1PuRkMuhXmTLi0WiQkgFo_S1JtBJbJIjrvi1v3wELf-fTdHiV8jGkOT7Q_7nWQBpGXb5aDuPKZ5jn9C3of24PBwavQzZPeVdmznYmREjpmspeqk0TXz5LgZsVsSDtBxiOYgQLTaVfdf1deBeWO2tL94crvMfYAFHJyL_UBOxkhJiTH-VFx4d0rPNwaBpf8pJYI_gDMP1htFqW00n_kfowQyZLnJooNrCLVxno",
-    "tickets": {
-      "open": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "closed": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "inProgress": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ]
-    }
-  },
-  {
-    "id": 4,
-    "fullName": "abdulrahaman rodeeat",
-    "email": "rodeeat657@gmail.com",
-    "password": "Rodeeat657@",
-    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCBqgQRHChFfBvDa5h1Se6SZfsCiSAhxmNg43btvH1PuRkMuhXmTLi0WiQkgFo_S1JtBJbJIjrvi1v3wELf-fTdHiV8jGkOT7Q_7nWQBpGXb5aDuPKZ5jn9C3of24PBwavQzZPeVdmznYmREjpmspeqk0TXz5LgZsVsSDtBxiOYgQLTaVfdf1deBeWO2tL94crvMfYAFHJyL_UBOxkhJiTH-VFx4d0rPNwaBpf8pJYI_gDMP1htFqW00n_kfowQyZLnJooNrCLVxno",
-    "tickets": {
-      "open": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "closed": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "inProgress": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ]
-    }
-  },
-  {
-    "id": 5,
-    "fullName": "abdulrahaman abdulrasaq",
-    "email": "rasaq657@gmail.com",
-    "password": "Rasaq657@",
-    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuCBqgQRHChFfBvDa5h1Se6SZfsCiSAhxmNg43btvH1PuRkMuhXmTLi0WiQkgFo_S1JtBJbJIjrvi1v3wELf-fTdHiV8jGkOT7Q_7nWQBpGXb5aDuPKZ5jn9C3of24PBwavQzZPeVdmznYmREjpmspeqk0TXz5LgZsVsSDtBxiOYgQLTaVfdf1deBeWO2tL94crvMfYAFHJyL_UBOxkhJiTH-VFx4d0rPNwaBpf8pJYI_gDMP1htFqW00n_kfowQyZLnJooNrCLVxno",
-    "tickets": {
-      "open": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "closed": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        },
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ],
-      "inProgress": [
-        {
-          "title": "Login issue",
-          "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
-          "status": "open",
-          "createdAt": "2 days ago"
-        }
-      ]
-    }
+    "tickets": [
+      {
+        "id": 1,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 2,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      },
+      {
+        "id": 3,
+        "title": "Login issue",
+        "description": "User is unable to login with their credentials. Getting an 'Invalid username or password' error, even though the credentials are correct. Tested on multiple browsers.",
+        "status": "open",
+        "createdAt": "2 days ago"
+      }
+    ]
   }
 ]

@@ -1,26 +1,66 @@
 import Search from "../pagesComponents/ticketManagementPage/Search";
 import Navigation from "../pagesComponents/ticketManagementPage/Navigation";
-import Ticket from "../pagesComponents/ticketManagementPage/Ticket";
+import NewTicketForm from "../pagesComponents/ticketManagementPage/NewTicketForm";
 import TicketList from "../pagesComponents/ticketManagementPage/TicketList";
+import { useState } from "react";
+// import { use } from "react";
+// import { useEffect, useState } from "react";
 
-export default function TicketManagementPage({ user }) {
-  const openTickets = user?.tickets.open;
-  const closedTickets = user?.tickets.closed;
-  const inProgressTickets = user?.tickets.inProgress;
-  const allTickets = [...openTickets, ...closedTickets, ...inProgressTickets];
+export default function TicketManagementPage() {
+  // const [user, setUser] = useState(null);
+  const user = JSON.parse(localStorage.getItem("user"));
+  const [tickets, setAllTickets] = useState([...user.tickets]);
+  const [toggleCreateTicketForm, setToggelCreateFormTicket] = useState(false);
 
-  console.log(allTickets);
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [status, setStatus] = useState("open");
+
+  // CREATE
+  const handleAddTicket = (e, title, description, status) => {
+    e.preventDefault();
+
+    const date = new Date(Date.now());
+
+    const day = date.getDate();
+    const month = date.getMonth() + 1; // months are 0-based
+    const year = date.getFullYear();
+
+    const formattedDate = `${day}/${month}/${year}`;
+    const newTicket = {
+      id: Date.now(),
+      title,
+      description,
+      status,
+      createdAt: formattedDate,
+    };
+    setAllTickets([...tickets, newTicket]);
+    console.log(tickets);
+  };
 
   return (
     <>
       <Navigation />
       <div className="flex-1 p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <aside className="lg:col-span-1 flex flex-col gap-6">
-          <Search />
-          <TicketList allTickets={allTickets} />
+          <Search
+            toggleCreateTicketForm={toggleCreateTicketForm}
+            onToggelForm={setToggelCreateFormTicket}
+          />
+          <TicketList allTickets={tickets} />
         </aside>
         <main className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
-          <Ticket />
+          <NewTicketForm
+            toggleCreateTicketForm={toggleCreateTicketForm}
+            onToggelForm={setToggelCreateFormTicket}
+            onCreateTicket={handleAddTicket}
+            title={title}
+            setTitle={setTitle}
+            status={status}
+            setStatus={setStatus}
+            description={description}
+            setDescription={setDescription}
+          />
         </main>
       </div>
     </>

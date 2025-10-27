@@ -1,11 +1,17 @@
-export default function Search() {
+export default function Search({ onToggelForm }) {
+  function toggelCreateForm() {
+    onToggelForm(true);
+  }
   return (
     <>
       <div className="flex flex-wrap justify-between items-center gap-3">
         <h1 className="text-[#111418] dark:text-white text-2xl font-bold">
           All Tickets
         </h1>
-        <button className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#4A90E2] text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2">
+        <button
+          onClick={toggelCreateForm}
+          className="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#4A90E2] text-white text-sm font-bold leading-normal tracking-[0.015em] gap-2"
+        >
           <span className="material-symbols-outlined">+</span>
           <span className="truncate">Create New Ticket</span>
         </button>

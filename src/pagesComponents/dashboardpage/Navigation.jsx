@@ -1,8 +1,11 @@
 import Button from "../../utils/Button";
 import { useNavigate } from "react-router-dom";
 
-export default function Navigation({ user, setUser }) {
+export default function Navigation({ setUser }) {
   const navigate = useNavigate("");
+
+  const user = JSON.parse(localStorage.getItem("user"));
+
   function handleNavigation(e) {
     e.preventDefault();
 

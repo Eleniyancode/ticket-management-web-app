@@ -33,10 +33,16 @@ export default function TicketList({ allTickets }) {
 
 function Ticket({ ticket }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg bg-white dark:bg-gray-800 p-4 shadow-sm border-l-4 border-[#4A90E2]">
+    <div
+      className={`flex flex-col gap-2 rounded-lg bg-white dark:bg-gray-800 p-4 shadow-sm border-l-4 ${
+        ticket?.status === "open" ? "border-[#4A90E2]" : ""
+      }
+                  ${ticket?.status === "closed" ? "border-[#7ED321]" : ""}
+                  ${ticket?.status === "inprogress" ? "border-[#F5A623]" : ""}`}
+    >
       <div className="flex justify-between items-start">
         <p className="text-[#111418] dark:text-white text-base font-bold leading-tight">
-          Ticket #{`${ticket?.id}`}: Login Issue
+          Ticket #{`${ticket?.id}`}: {ticket.title}
         </p>
         <div
           className="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 bg-[url('https://lh3.googleusercontent.com/aida-public/AB6AXuBJmLlgcP21zNky4USrlUaWY_Yv8R_FVOqjYxCFinpax57eVkFr7RmcLlQT9S9DLvl3EY3wqD-NDP9Npax_3gd5uNb-3mRu4bfq00_M5yYrdVzFwJs1Y2ixS08sG_6kzxqxtD-O7y1X-S5wxitMgcnECLurckjJBnB1Wpe6c9WQwa93ZGehi6Symnxj1SQ8yO1IKfn9Rh5k-6ZrhdjJT4E8yVth19_2RzRtMLuyvMEUrjBXE-vOYbNtiQaPSd95es_CiPTFCywtFmo')]"
@@ -49,12 +55,15 @@ function Ticket({ ticket }) {
                   ${ticket?.status === "open" ? "bg-[#4A90E2]" : ""}
                   ${ticket?.status === "closed" ? "bg-[#7ED321]" : ""}
                   ${
-                    ticket?.status === "open" ? "bg-[#F5A623]" : ""
+                    ticket?.status === "inprogress" ? "bg-[#F5A623]" : ""
                   }  text-white`}
         >
           {ticket?.status}
         </span>
       </div>
+      <p className="text-gray-400 text-xs mt-2">
+        Description: {ticket?.description}
+      </p>
       <p className="text-gray-400 text-xs mt-2">Created: {ticket?.createdAt}</p>
     </div>
   );

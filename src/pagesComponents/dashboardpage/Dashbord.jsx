@@ -1,11 +1,22 @@
 import { useNavigate } from "react-router-dom";
-export default function Dashbord({ user }) {
+
+export default function Dashbord() {
   const navigate = useNavigate();
+
+  const user = JSON.parse(localStorage.getItem("user"));
 
   console.log(user);
   // If no user data (e.g., direct access), redirect to login
 
   if (!user) navigate("/");
+
+  const openTickets = user.tickets.filter((ticket) => ticket.status === "open");
+  const closedTickets = user.tickets.filter(
+    (ticket) => ticket.status === "closed"
+  );
+  const inProgressTickets = user.tickets.filter(
+    (ticket) => ticket.status === "inprogress"
+  );
 
   return (
     <>
@@ -27,11 +38,7 @@ export default function Dashbord({ user }) {
               Total Tickets
             </p>
             <p className="text-4xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">
-              {`${
-                +user.tickets?.open?.length +
-                +user.tickets?.closed?.length +
-                +user.tickets?.inProgress?.length
-              }`}
+              {user.tickets.length}
             </p>
           </div>
           <div
@@ -42,7 +49,7 @@ export default function Dashbord({ user }) {
               Open Tickets
             </p>
             <p className="text-4xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">
-              {user.tickets?.open?.length}
+              {openTickets.length}
             </p>
           </div>
           <div className="flex flex-col gap-2 rounded-xl p-6 bg-card-background-light dark:bg-card-background-dark border border-gray-200 dark:border-gray-700">
@@ -50,7 +57,7 @@ export default function Dashbord({ user }) {
               Resolved Tickets
             </p>
             <p className="text-4xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">
-              {user.tickets?.closed?.length}
+              {closedTickets.length}
             </p>
           </div>
           <div className="flex flex-col gap-2 rounded-xl p-6 bg-card-background-light dark:bg-card-background-dark border border-gray-200 dark:border-gray-700">
@@ -58,7 +65,7 @@ export default function Dashbord({ user }) {
               Tickets In-Progress
             </p>
             <p className="text-4xl font-bold leading-tight tracking-tight text-text-light dark:text-text-dark">
-              {user.tickets?.inProgress?.length}
+              {inProgressTickets.length}
             </p>
           </div>
         </div>
