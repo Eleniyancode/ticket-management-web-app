@@ -6,11 +6,13 @@ import { useState } from "react";
 // import { use } from "react";
 // import { useEffect, useState } from "react";
 
-export default function TicketManagementPage() {
+export default function TicketManagementPage({ setUser }) {
   // const [user, setUser] = useState(null);
   const user = JSON.parse(localStorage.getItem("user"));
   const [tickets, setAllTickets] = useState([...user.tickets]);
   const [toggleCreateTicketForm, setToggelCreateFormTicket] = useState(false);
+  const [isUpdating, setIsUpdating] = useState(false);
+  const [selectedTicket, setSelectedTicket] = useState({});
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -38,16 +40,56 @@ export default function TicketManagementPage() {
     console.log(tickets);
   };
 
+  // UPDATE
+  const handleUpdateTicket = (e, id) => {
+    e.preventDefault();
+
+    const date = new Date(Date.now());
+
+    const day = date.getDate();
+    const month = date.getMonth() + 1; // months are 0-based
+    const year = date.getFullYear();
+
+    const formattedDate = `${day}/${month}/${year}`;
+    const updatedData = {
+      id: Date.now(),
+      title,
+      description,
+      status,
+      createdAt: formattedDate,
+    };
+
+    console.log(updatedData);
+
+    setAllTickets(
+      tickets.map((t) => (t.id === id ? { ...t, ...updatedData } : t))
+    );
+  };
+
+  // DELETE
+  const deleteTicket = (id) => {
+    setAllTickets(tickets.filter((t) => t.id !== id));
+    setIsUpdating(false);
+  };
+
   return (
     <>
-      <Navigation />
+      <Navigation setUser={setUser} user={user} />
       <div className="flex-1 p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <aside className="lg:col-span-1 flex flex-col gap-6">
           <Search
             toggleCreateTicketForm={toggleCreateTicketForm}
             onToggelForm={setToggelCreateFormTicket}
+            isUpdating={isUpdating}
+            setIsUpdating={setIsUpdating}
           />
-          <TicketList allTickets={tickets} />
+          <TicketList
+            allTickets={tickets}
+            ticket={selectedTicket}
+            onSelected={setSelectedTicket}
+            isUpdating={isUpdating}
+            setIsUpdating={setIsUpdating}
+          />
         </aside>
         <main className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
           <NewTicketForm
@@ -60,6 +102,12 @@ export default function TicketManagementPage() {
             setStatus={setStatus}
             description={description}
             setDescription={setDescription}
+            isUpdating={isUpdating}
+            setIsUpdating={setIsUpdating}
+            onUpdating={handleUpdateTicket}
+            ticket={selectedTicket}
+            onSelected={setSelectedTicket}
+            onDelete={deleteTicket}
           />
         </main>
       </div>

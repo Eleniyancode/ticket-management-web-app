@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import users from "../../data.json"; // local JSON import
+import data from "../../data.json"; // local JSON import
 
 export default function Login({ setUser }) {
   //handling navigation
@@ -72,7 +72,9 @@ export default function Login({ setUser }) {
     // If no errors, submit
     if (Object.keys(newErrors).length === 0) {
       // 🔍 Find user with matching email and password
-      const foundUser = users.find(
+      const storedUsers = JSON.parse(localStorage.getItem("users")) || data;
+
+      const foundUser = storedUsers.find(
         (user) =>
           user.email === formData.email && user.password === formData.password
       );

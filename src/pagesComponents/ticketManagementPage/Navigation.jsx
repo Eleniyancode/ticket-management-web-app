@@ -1,11 +1,30 @@
 import Button from "../../utils/Button";
-export default function Navigation() {
+import { useNavigate } from "react-router-dom";
+export default function Navigation({ user, setUser }) {
+  const navigate = useNavigate();
+
+  function handleNavigate(e, page) {
+    e.preventDefault();
+    navigate(`/${page}`);
+  }
+
+  const handleLogout = () => {
+    // Clear user from state
+    setUser(null);
+
+    // Remove from localStorage if you’re using persistence
+    localStorage.removeItem("user");
+
+    // Navigate back to homepage
+    navigate("/");
+  };
+
   return (
     <>
       <header className="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#D0D7E0] dark:border-gray-700 px-10 py-3 bg-white dark:bg-background-dark">
         <div className="flex items-center gap-8">
           <div className="flex gap-6 justify-center items-center text-[#137fec]">
-            <div className="size-8">
+            <div onClick={(e) => handleNavigate(e, "/")} className="size-8">
               <svg
                 fill="none"
                 viewBox="0 0 48 48"
@@ -23,6 +42,7 @@ export default function Navigation() {
           </div>
           <div className="flex items-center gap-9">
             <a
+              onClick={(e) => handleNavigate(e, "dashboard")}
               className="text-[#111418] dark:text-gray-300 text-sm font-medium leading-normal"
               href="#"
             >
@@ -44,11 +64,14 @@ export default function Navigation() {
                 data-alt="User avatar"
               ></div>
               <span className="text-[#111418] dark:text-white text-sm font-medium">
-                John Doe
+                {user.fullName}
               </span>
             </button>
           </div>
-          <Button style="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-background-light dark:bg-background-dark border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-400 dark:hover:bg-gray-800 transition-colors">
+          <Button
+            onClick={handleLogout}
+            style="flex min-w-[120px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-background-light dark:bg-background-dark border border-gray-300 dark:border-gray-700 text-gray-800 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-gray-400 dark:hover:bg-gray-800 transition-colors"
+          >
             <span className="truncate">Logout</span>
           </Button>
         </div>

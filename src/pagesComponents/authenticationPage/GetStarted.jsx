@@ -158,6 +158,7 @@ export default function GetStarted() {
         fullName: formData.fullName,
         email: formData.email,
         password: formData.password,
+        tickets: [],
       };
 
       const updatedUsers = [...storedUsers, newUser];

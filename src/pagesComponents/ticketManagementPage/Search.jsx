@@ -1,7 +1,9 @@
-export default function Search({ onToggelForm }) {
+export default function Search({ onToggelForm, setIsUpdating }) {
   function toggelCreateForm() {
     onToggelForm(true);
+    setIsUpdating(false);
   }
+
   return (
     <>
       <div className="flex flex-wrap justify-between items-center gap-3">
